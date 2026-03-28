@@ -1,0 +1,1 @@
+1. Application ddm-starter-localization has been successfully deployed!!
