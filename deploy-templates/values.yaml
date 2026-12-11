@@ -46,7 +46,7 @@ service:
 
 ingress:
   enabled: false
-  dnsWildcard: amdd-azd.projects.epam.com
+  dnsWildcard: example.com
   className: ""
   annotations: {}
     # kubernetes.io/ingress.class: nginx

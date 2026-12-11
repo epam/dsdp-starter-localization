@@ -18,10 +18,12 @@ package com.epam.digital.data.platform.starter.localization;
 
 import com.epam.digital.data.platform.starter.localization.message.JsonMessageSource;
 import java.util.Locale;
+
+import lombok.NonNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration;
+import org.springframework.boot.webmvc.autoconfigure.WebMvcAutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -53,7 +55,7 @@ public class LocalizationAutoConfiguration {
   @Bean
   public LocaleResolver localeResolver(@Value("${locale.language:uk}") String locale) {
     SessionLocaleResolver localeResolver = new SessionLocaleResolver();
-    localeResolver.setDefaultLocale(new Locale(locale));
+    localeResolver.setDefaultLocale(Locale.of(locale));
     return localeResolver;
   }
 
@@ -70,7 +72,7 @@ public class LocalizationAutoConfiguration {
   public WebMvcConfigurer webMvcConfigurerInterceptors() {
     return new WebMvcConfigurer() {
       @Override
-      public void addInterceptors(InterceptorRegistry registry) {
+      public void addInterceptors(@NonNull InterceptorRegistry registry) {
         var lci = new LocaleChangeInterceptor();
         lci.setParamName("lang");
         registry.addInterceptor(lci);

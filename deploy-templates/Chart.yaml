@@ -22,8 +22,8 @@ version: 0.1.0
 # follow Semantic Versioning. They should reflect the version the application is using.
 appVersion: 0.1.0
 
-home: https://gitbud.epam.com/amdd-azd/general/libraries/ddm-starter-localization
+home: https://github.com/epam/dsdp-starter-localization
 sources:
-  - https://gitbud.epam.com/amdd-azd/general/libraries/ddm-starter-localization
+  - https://github.com/epam/dsdp-starter-localization
 maintainers:
   - name: DEV Team

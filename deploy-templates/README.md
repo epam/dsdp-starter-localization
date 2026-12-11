@@ -4,7 +4,7 @@
 
 A Helm chart for Kubernetes
 
-**Homepage:** <https://gitbud.epam.com/amdd-azd/general/libraries/ddm-starter-localization>
+**Homepage:** <https://github.com/epam/dsdp-starter-localization>
 
 ## Maintainers
 
@@ -14,7 +14,7 @@ A Helm chart for Kubernetes
 
 ## Source Code
 
-* <https://gitbud.epam.com/amdd-azd/general/libraries/ddm-starter-localization>
+* <https://github.com/epam/dsdp-starter-localization>
 
 ## Values
 
@@ -32,7 +32,7 @@ A Helm chart for Kubernetes
 | imagePullSecrets[0].name | string | `"regcred"` |  |
 | ingress.annotations | object | `{}` |  |
 | ingress.className | string | `""` |  |
-| ingress.dnsWildcard | string | `"amdd-azd.projects.epam.com"` |  |
+| ingress.dnsWildcard | string | `"example.com"` |  |
 | ingress.enabled | bool | `false` |  |
 | ingress.hosts[0].host | string | `"edpDefault"` |  |
 | ingress.hosts[0].paths[0].path | string | `"/"` |  |

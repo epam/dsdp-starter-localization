@@ -17,14 +17,21 @@
 package com.epam.digital.data.platform.starter.localization;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 import com.epam.digital.data.platform.starter.localization.enums.TestEnum;
 import com.epam.digital.data.platform.starter.localization.message.MessageResolver;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 
 @ExtendWith(SpringExtension.class)
 @Import(LocalizationAutoConfiguration.class)
@@ -33,19 +40,40 @@ public class MessageResolverTest {
   @Autowired
   private MessageResolver messageResolver;
 
+  @Autowired
+  private WebMvcConfigurer webMvcConfigurer;
+
   @Test
-  public void testMessageResolver() {
+  void testMessageResolver() {
     var result = messageResolver.getMessage(TestEnum.TEST_ENUM);
 
     assertThat(result).isEqualTo("Test message value");
   }
 
   @Test
-  public void testMessageResolverWithParams() {
+  void testMessageResolverWithParams() {
     var param = "param1";
 
     var result = messageResolver.getMessage(TestEnum.TEST_ENUM_WITH_PARAM, param);
 
     assertThat(result).isEqualTo("Test message value with param param1");
+  }
+
+  @Test
+  public void testAddInterceptorsThrowsExceptionWhenRegistryIsNull() {
+    assertThrows(NullPointerException.class,
+        () -> webMvcConfigurer.addInterceptors(null));
+  }
+
+  @Test
+  void testAddInterceptorsRegistersLocaleChangeInterceptorWithLangParam() {
+    var registry = mock(InterceptorRegistry.class);
+
+    webMvcConfigurer.addInterceptors(registry);
+
+    var captor = ArgumentCaptor.forClass(LocaleChangeInterceptor.class);
+    verify(registry).addInterceptor(captor.capture());
+
+    assertThat(captor.getValue().getParamName()).isEqualTo("lang");
   }
 }

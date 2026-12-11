@@ -16,25 +16,31 @@
 
 package com.epam.digital.data.platform.starter.localization.message;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.text.MessageFormat;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+
+import lombok.Getter;
+import lombok.NonNull;
+import lombok.Setter;
 import org.springframework.context.support.AbstractMessageSource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.json.JsonMapper;
 
 public class JsonMessageSource extends AbstractMessageSource {
 
-  private final ObjectMapper objectMapper = new ObjectMapper();
+  private final JsonMapper jsonMapper = JsonMapper.builder().build();
   private final Map<Locale, Map<String, String>> messageCache = new ConcurrentHashMap<>();
+  @Setter
+  @Getter
   private String baseName;
 
   @Override
-  protected MessageFormat resolveCode(String code, Locale locale) {
+  protected MessageFormat resolveCode(@NonNull String code, @NonNull Locale locale) {
     var messages = loadResource(locale);
     if (messages != null && messages.containsKey(code)) {
       return new MessageFormat(messages.get(code), locale);
@@ -50,7 +56,7 @@ public class JsonMessageSource extends AbstractMessageSource {
     String jsonMessageFilePath = baseName + "_" + locale.getLanguage() + ".json";
     Resource resource = new ClassPathResource(jsonMessageFilePath);
     try {
-      messages = objectMapper.readValue(resource.getInputStream(), new TypeReference<>() {});
+      messages = jsonMapper.readValue(resource.getInputStream(), new TypeReference<>() {});
       messageCache.put(locale, messages);
     } catch (IOException e) {
       logger.warn("JsonResource [" + baseName + "] not found for MessageSource: " + e.getMessage());
@@ -58,11 +64,4 @@ public class JsonMessageSource extends AbstractMessageSource {
     return messages;
   }
 
-  public String getBaseName() {
-    return baseName;
-  }
-
-  public void setBaseName(String baseName) {
-    this.baseName = baseName;
-  }
 }
